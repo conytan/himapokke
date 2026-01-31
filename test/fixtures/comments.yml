@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  energy: MyString
+  satisfaction: 1
+  cost: 1
+  sougouhyouka: 1
+  user: one
+  tweet: one
+
+two:
+  energy: MyString
+  satisfaction: 1
+  cost: 1
+  sougouhyouka: 1
+  user: two
+  tweet: two

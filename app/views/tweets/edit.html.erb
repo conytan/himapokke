@@ -1,0 +1,30 @@
+<%= form_for @tweet do |f| %>
+  <div class="field">
+    <%= f.label :題名 %>
+    <%= f.text_field :daimei, :size => 30 %>
+  </div>
+
+  <div class="field">
+    <%= f.label :image %>
+    <%= f.file_field :image %>
+  </div>
+
+  <div class="field">
+    <%= f.label :詳細 %>
+    <%= f.text_field :shousai, :size => 30 %>
+  </div>
+
+  <%= f.label :start_time %>
+  <%= f.date_select :start_time %>
+
+  <div class='form-group'>
+        <%= f.collection_check_boxes(:tag_ids, Tag.all, :id, :name) do |tag| %>
+            <div class='form-check'>
+                <%= tag.label class: 'form-check-label' do %>
+                    <%= tag.check_box class: 'form-check-input' %>
+                    <%= tag.text %>
+                <% end %>
+            </div>
+        <% end %>
+  <%= f.submit "編集する" %>
+<% end %>

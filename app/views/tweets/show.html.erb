@@ -1,0 +1,191 @@
+<h3>Tweet詳細</h3>
+<div class="tweet">
+  <p><%= @tweet.start_time %></p>
+  <p><%= @tweet.shousai %></p>
+    
+    <% if user_signed_in? %>
+        <% if current_user.already_liked?(@tweet) %>
+            <%= link_to tweet_like_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :delete } do %>
+                <i class="fa-solid fa-heart" style="color: #ff0505;"></i> 
+                <%= @tweet.likes.count %>
+            <% end %>
+        <% else %>
+            <%= link_to tweet_likes_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :post }  do %>
+                <i class="fa-regular fa-heart" style="color: #f00000;"></i>
+                <%= @tweet.likes.count %>
+            <% end %>
+        <% end %>
+    <% else %>
+        <i class="fa-solid fa-heart" style="color: #767474;"></i>
+        <%= @tweet.likes.count %>
+    <% end %>
+
+  <%= link_to "編集する", edit_tweet_path(@tweet.id) %>
+</div>
+
+<h2>いいねしたユーザー</h2>
+<% @tweet.liked_users.each do |user| %>
+  <li><%= user.name %></li>
+<% end %>
+<%= link_to "ホームに戻る", tweets_path %>
+<br>
+
+<% if @average_energy == nil %>
+  <p>まだエネルギー評価がありません</p>
+<% else %>
+    平均エネルギー評価:
+    <span class="star-rating">
+              <span class="star-rating-front" style="width: <%= getPercent(@average_energy) %>%;">★★★★★</span>
+              <span class="star-rating-back">★★★★★</span>
+            </span><%= @average_energy.round(1) %>
+<% end %>
+
+<% if @average_satisfaction == nil %>
+  <p>まだ満足度評価がありません</p>
+<% else %>
+    平均満足度評価: 
+    <span class="star-rating">
+              <span class="star-rating-front" style="width: <%= getPercent(@average_satisfaction) %>%;">★★★★★</span>
+              <span class="star-rating-back">★★★★★</span>
+            </span><%= @average_satisfaction.round(1) %>
+<% end %>
+<% if @average_cost == nil %>
+  <p>まだコスト評価がありません</p>
+<% else %>
+    平均コスト評価: 
+    <span class="star-rating">
+              <span class="star-rating-front" style="width: <%= getPercent(@average_cost) %>%;">★★★★★</span>
+              <span class="star-rating-back">★★★★★</span>
+            </span><%= @average_cost.round(1) %>
+<% end %>
+<% if @average_sougouhyouka == nil %>
+  <p>まだ総合評価がありません</p>
+<% else %>
+    平均総合評価:
+    <span class="star-rating">
+              <span class="star-rating-front" style="width: <%= getPercent(@average_sougouhyouka) %>%;">★★★★★</span>
+              <span class="star-rating-back">★★★★★</span>
+            </span><%= @average_sougouhyouka.round(1) %>
+<% end %>
+
+<div class="comment-wrapper">
+  <p>レビュー</p>
+  <% @comments.each do |c| %>
+      <%= c.user.name unless c.user.blank? %>
+      <%= c.created_at.strftime("%Y/%m/%d %H:%M") %>
+      <br>
+        エネルギー評価：
+        <span class="star-rating">
+          <span class="star-rating-front" style="width: <%= getPercent(c.energy) %>%;">★★★★★</span>
+          <span class="star-rating-back">★★★★★</span>
+        </span> 
+        <br>
+        満足度評価：
+        <span class="star-rating">
+          <span class="star-rating-front" style="width: <%= getPercent(c.satisfaction) %>%;">★★★★★</span>
+          <span class="star-rating-back">★★★★★</span>
+        </span> 
+        <br>
+        コスト評価：
+        <span class="star-rating">
+          <span class="star-rating-front" style="width: <%= getPercent(c.cost) %>%;">★★★★★</span>
+          <span class="star-rating-back">★★★★★</span>
+        </span> 
+        <br>
+        総合評価：
+        <span class="star-rating">
+          <span class="star-rating-front" style="width: <%= getPercent(c.sougouhyouka) %>%;">★★★★★</span>
+          <span class="star-rating-back">★★★★★</span>
+        </span> 
+        
+      <br>
+      <%= c.content %>
+      <br>
+  <% end %>
+
+  <% if user_signed_in? %>
+    <%= form_with(model: [@tweet, @comment], local: true) do |f| %>
+      コメント：<%= f.text_area :content %>
+      
+    <h5>エネルギー</h5>
+      <div class="post_form">
+        <%= f.radio_button :energy,  5 ,id: 'star1'%>
+        <label for="star1"><span class="text">全く要らない</span>★</label>
+
+        <%= f.radio_button :energy,  4 ,id: 'star2'%>
+        <label for="star2"><span class="text">ほぼ要らない</span>★</label>
+
+        <%= f.radio_button :energy, 3 ,id: 'star3'%>
+        <label for="star3"><span class="text">ある程度いる</span>★</label>
+
+        <%= f.radio_button :energy, 2 ,id: 'star4'%>
+        <label for="star4"><span class="text">結構要る</span>★</label>
+
+        <%= f.radio_button :energy, 1 ,id: 'star5'%>
+        <label for="star5"><span class="text">とても要る</span>★</label>
+        </div>
+        
+    <h5>満足度</h5>
+      <div class="post_form">
+        <%= f.radio_button :satisfaction,  5 ,id: 'star6'%>
+        <label for="star6"><span class="text">とても満足</span>★</label>
+
+        <%= f.radio_button :satisfaction,  4 ,id: 'star7'%>
+        <label for="star7"><span class="text">やや満足</span>★</label>
+
+        <%= f.radio_button :satisfaction, 3 ,id: 'star8'%>
+        <label for="star8"><span class="text">普通</span>★</label>
+
+        <%= f.radio_button :satisfaction, 2 ,id: 'star9'%>
+        <label for="star9"><span class="text">やや不満</span>★</label>
+
+        <%= f.radio_button :satisfaction, 1 ,id: 'star10'%>
+        <label for="star10"><span class="text">とても不満</span>★</label>
+    </div>
+
+     <h5>コスト</h5>
+      <div class="post_form">
+        <%= f.radio_button :cost,  5 ,id: 'star11'%>
+        <label for="star11"><span class="text">低コスト</span>★</label>
+
+        <%= f.radio_button :cost,  4 ,id: 'star12'%>
+        <label for="star12"><span class="text">やや低コスト</span>★</label>
+
+        <%= f.radio_button :cost, 3 ,id: 'star13'%>
+        <label for="star13"><span class="text">普通</span>★</label>
+
+        <%= f.radio_button :cost, 2 ,id: 'star14'%>
+        <label for="star14"><span class="text">やや高コスト</span>★</label>
+
+        <%= f.radio_button :cost, 1 ,id: 'star15'%>
+        <label for="star15"><span class="text">高コスト</span>★</label>
+    </div>
+
+    <h5>総合評価</h5>
+      <div class="post_form">
+        <%= f.radio_button :sougouhyouka,  5 ,id: 'star16'%>
+        <label for="star16"><span class="text"></span>★</label>
+
+        <%= f.radio_button :sougouhyouka,  4 ,id: 'star17'%>
+        <label for="star17"><span class="text"></span>★</label>
+
+        <%= f.radio_button :sougouhyouka, 3 ,id: 'star18'%>
+        <label for="star18"><span class="text"></span>★</label>
+
+        <%= f.radio_button :sougouhyouka, 2 ,id: 'star19'%>
+        <label for="star19"><span class="text"></span>★</label>
+
+        <%= f.radio_button :sougouhyouka, 1 ,id: 'star20'%>
+        <label for="star20"><span class="text"></span>★</label>
+    </div>
+
+      <%= button_tag type: "submit" do %>
+        <i class="far fa-comments"></i>
+        コメントする
+      <% end %>
+    <% end %>
+  <% end %>
+  <% @tweet.tags.each do |tag| %>
+    <span><%= tag.name %></span>
+<% end %>
+</div>

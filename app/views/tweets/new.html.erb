@@ -1,0 +1,60 @@
+<%= stylesheet_link_tag 'new', :media => "all" %>
+
+<h3>新規投稿ページ</h3>
+<div class="post-container">
+    <p class="form">投稿フォーム</p>
+    <%= form_for(@Tweet, :url => { controller:'tweets', action:'create'})do |f| %>
+
+  <div class="title">
+    <%= f.label :題名 %>
+    <%= f.text_field :daimei, :size => 30 %>
+  </div>
+
+  <div class="image">
+    <%= f.label :image %>
+    <%= f.file_field :image %>
+  </div>
+
+  <div class="detail">
+    <%= f.label :詳細 %>
+    <%= f.text_field :shousai, :size => 30 %>
+  </div>
+
+  <div class='starttime'>
+  <%= f.label :start_time %>
+  <%= f.date_select :start_time %>
+  </div>
+
+  <div class='form-group'>
+        <%= f.collection_check_boxes(:tag_ids, Tag.all, :id, :name) do |tag| %>
+            <div class='form-check'>
+                <%= tag.label class: 'form-check-label' do %>
+                    <%= tag.check_box class: 'form-check-input' %>
+                    <%= tag.text %>
+                <% end %>
+            </div>
+        <% end %>
+  </div>  
+
+  <%= f.submit "投稿する" %>
+<% end %>
+
+<%= link_to "ホームに戻る", tweets_path %>
+
+</div>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    $("#rateYo").rateYo({
+      rating: 3.0,
+      fullStar: false,
+      step: 0.1,
+      starWidth: "30px",
+      onSet: function (rating, rateYoInstance) {
+        $("#starrating_input").val(rating);
+        $("#rate-value").text(rating);  // ← 数値を表示する要素に反映！
+      }
+    });
+  });
+</script>

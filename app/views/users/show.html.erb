@@ -1,0 +1,41 @@
+<h1>ユーザーマイページ</h1>
+<%= link_to "ホームに戻る", tweets_path %>
+<p>ユーザーネーム : <%= @user.name %></p>
+<p>メールアドレス : <%= @user.email %></p>
+
+<% if current_user.id == @user.id %>
+  <%= link_to "編集する", edit_user_registration_path %>
+<% end %>
+
+<p id="notice"><%= notice %></p>
+
+<h1>自分の日記</h1>
+
+<br>
+
+<%= month_calendar events: @user.tweets do |date, tweet| %>
+  <%= date.day %>
+  <% tweet.each do |t| %>
+    <div>
+      <%= link_to t.daimei, tweet_path(t.id) %>
+    </div>
+  <% end %>
+<% end %>
+
+
+<% if @user.image.attached? %>
+     <%= image_tag  @user.image, size: '250x200'%>
+<% end %>
+
+<h2>いいねした投稿一覧</h2>
+<% @user.liked_tweets.each do |t| %>
+
+  <%= t.user.name %>
+  <% if t.image.attached? %>
+         <%= image_tag t.image, size: '250x200'%>
+    <% end %>
+    <br>
+      <%= link_to t.daimei, tweet_path(t.id) %>
+<% end %>
+
+<br>

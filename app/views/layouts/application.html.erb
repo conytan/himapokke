@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "ヒマポッケ" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <script src="https://kit.fontawesome.com/7977829b75.js" crossorigin="anonymous"></script>
+
+    <%= yield :head %>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <%= stylesheet_link_tag "https://cdnjs.cloudflare.com/ajax/libs/rateYo/2.3.2/jquery.rateyo.min.css" %>
+    <%= javascript_include_tag "https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" %>
+    <%= javascript_include_tag "https://cdnjs.cloudflare.com/ajax/libs/rateYo/2.3.2/jquery.rateyo.min.js" %>  
+  </head>
+
+<body>
+   <header class="header">
+  <h1>ヒマポッケ</h1>
+
+  <!-- 検索部分 -->
+      <div class="nav2">
+    
+        <!-- ハンバーガーメニューの表示・非表示を切り替えるチェックボックス -->
+        <input id="drawer_input2" class="drawer_hidden2" type="checkbox">
+    
+        <!-- ハンバーガーアイコン -->
+        <label for="drawer_input2" class="drawer_open2"><span></span></label>
+    
+        <!-- メニュー -->
+        <nav class="nav2_content">
+            <%= link_to "ホーム", tweets_path %><br>
+        </nav>
+   
+      </div>
+
+
+      <!-- ハンバーガーメニュー部分 -->
+      <div class="nav">
+    
+        <!-- ハンバーガーメニューの表示・非表示を切り替えるチェックボックス -->
+        <input id="drawer_input" class="drawer_hidden" type="checkbox">
+    
+        <!-- ハンバーガーアイコン -->
+        <label for="drawer_input" class="drawer_open"><span></span></label>
+    
+        <!-- メニュー -->
+        <nav class="nav_content">
+            <%= link_to "新規投稿", tweets_new_path %><br>
+            <%= link_to "ホーム", tweets_path %><br>
+            <%= link_to "TOP", tweets_top_path %><br>
+            <%= link_to "マイページ", user_path(current_user.id) %>
+        </nav>
+   
+      </div>
+
+     
+
+
+
+  </header>
+ <main>
+  <%= yield %>
+ </main>
+</body>
+
+<footer>
+     <p>Copyright © GeekSalon All Rights Reserved.</p>
+    </footer>
+
+</html>

@@ -1,0 +1,88 @@
+
+/*---------------------------------------------------------------------------*/
+
+h3 {
+  animation-name: slideIn;
+  animation-duration: 1s;
+  animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+  animation-fill-mode: forwards;
+  font-family:  'Impact','ヒラギノ角ゴ StdN';
+  font-size: 70px;
+  margin: 20px auto;
+  text-align: center;
+}
+
+h4 {
+  font-family:  'Impact','ヒラギノ角ゴ StdN';
+  font-size: 30px;
+  margin: 20px auto;
+  text-align: center;
+}
+
+.hyoujijun {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  padding-left: 200px;
+  padding-right: 200px;
+  font-family:  'Impact','ヒラギノ角ゴ StdN';
+}
+
+.tweets-container {
+  display: flex;
+  justify-content: space-around;
+  width: 85%;
+  margin: 30px auto;
+  flex-wrap: wrap;
+}
+
+.tweet {
+  width: 270px;
+  background-color: burlywood;
+  margin: 10px;
+  padding: 20px;
+}
+.time {
+  display: flex;
+  justify-content: flex-end;
+}
+
+
+.logo {
+  font-size: 24px;
+}
+
+/*---------------------------------------------------------------------------*/
+
+h2 {
+  font-family:  'Impact','ヒラギノ角ゴ StdN';
+  font-size: 30px;
+  margin: 20px auto;
+  text-align: center;
+  animation-name: slideIn;
+  animation-duration: 1s;
+  animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+  animation-fill-mode: forwards;
+}
+
+.tagsearch-container {
+  font-family:  'Impact','ヒラギノ角ゴ StdN';
+  width: 85%;
+  margin: 30px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 20px;
+}
+
+.add-tags {
+  font-family:  'Impact','ヒラギノ角ゴ StdN';
+  width: 85%;
+  margin: 30px ;
+  margin-left: 30px;
+  justify-content: space-between;
+  align-items: center;
+}
+

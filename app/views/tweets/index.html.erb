@@ -1,0 +1,76 @@
+<h3>HOME</h3>
+<h4>投稿一覧</h4>
+
+<div class='hyoujijun'>
+<%= link_to '新しい順', tweets_path(new:"new")%> 
+<%= link_to '古い順', tweets_path(old:"old")%> 
+<%= link_to 'いいねの多い順', tweets_path(good:"good")%>
+</div>
+
+<div class="tweets-container">
+  <% @tweets.each do |t| %>
+    <div class="tweet">
+    <%= link_to t.user.name, user_path(t.user.id) %>
+    <br>
+     <% if t.image.attached? %>
+         <%= image_tag t.image, size: '240x180'%>
+    <% end %>
+    <br>
+      <%= link_to t.daimei, tweet_path(t.id) %>
+    :
+      <%= t.shousai %>
+
+    <% if t.user.image.attached? %>
+     <%= image_tag  t.user.image, size: '250x200'%>
+
+    <% end %>
+   
+    <br>
+
+    <% if user_signed_in? %>
+        <% if current_user.id == t.user_id %>
+            <%= link_to "編集", edit_tweet_path(t.id) %>
+            <%= link_to "削除", tweet_path(t.id), method: :delete %>
+        <% end %> 
+        <% if current_user.already_liked?(t) %>
+            <%= link_to tweet_like_path(id: t.id, tweet_id: t.id), data: { turbo_method: :delete } do %>
+                <i class="fa-solid fa-heart" style="color: #ff0505;"></i>
+                <%= t.likes.count %>
+            <% end %>
+        <% else %>
+            <%= link_to tweet_likes_path(id: t.id, tweet_id: t.id), data: { turbo_method: :post }  do %>
+                 <i class="fa-regular fa-heart" style="color: #f00000;"></i>
+                 <%= t.likes.count %>
+            <% end %>
+        <% end %>
+    <% else %>
+         <i class="fa-solid fa-heart" style="color: #767474;"></i>
+        <%= t.likes.count %>
+    <% end %>
+
+    </div> 
+    
+    <br>  
+
+  <% end %>
+
+</div>
+
+
+
+<h2>条件で絞り込む</h2>
+<div class="tagsearch-container">
+<%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
+    <% Tag.all.each do |t| %>
+        <li><%= check_box :tag_ids, t.name %><%= t.name %></li>
+    <% end %>
+    <%= submit_tag '検索' %>
+<% end %>
+</div>
+
+<div class="add-tags">
+<%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
+    <%= text_field_tag :tag %>
+    <%= submit_tag 'タグを追加' %>
+<% end %>
+</div>
